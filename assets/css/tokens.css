@@ -1,0 +1,47 @@
+/* Дизайн-токены портфолио: цвета, шрифт, отступы, скорость движения. Менять стиль — здесь. */
+
+@font-face {
+  font-family: "Onest";
+  src: url("../fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Onest";
+  src: url("../fonts/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20BD, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Цвет: тёмный зал, цвет дают только работы (--glow меняется при прокрутке) */
+  --color-bg: #0d0d0e;
+  --color-surface: #151517;
+  --color-line: #2a2a2e;
+  --color-text: #ece8e1;
+  --color-muted: #a29e97;
+  --color-ink: #0d0d0e;
+  --glow: #e3c68f;
+
+  /* Шрифт */
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --text-base: 1.0625rem;            /* 17px */
+  --text-small: 0.875rem;            /* 14px */
+  --leading: 1.55;
+
+  /* Размеры */
+  --gutter: clamp(16px, 2.6vw, 40px);
+  --header-h: 64px;
+  --radius: clamp(14px, 1.4vw, 22px);
+  --section-pad: clamp(96px, 12vw, 176px);
+
+  /* Движение */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --t-fast: .25s;
+  --t-slow: .9s;
+}

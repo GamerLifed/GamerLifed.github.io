@@ -1,0 +1,218 @@
+/* Портфолио: меню на телефоне, смена работ при прокрутке (следующая наезжает, прошлая гаснет),
+   цвет текущей работы для «лампы» и меток, подсветка раздела в меню, форма заявки.
+   Без JS сайт работает: работы идут стопкой экранов, форма — обычная. */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  root.classList.add('js');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Меню на телефоне ---------- */
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  const toggleText = toggle && toggle.querySelector('.menu-toggle__text');
+
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    if (toggleText) toggleText.textContent = open ? 'Закрыть' : 'Меню';
+  }
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  /* ---------- Работы: смена при прокрутке ---------- */
+  const stack = document.querySelector('.stack');
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const cards = panels.map((panel) => panel.querySelector('.work__card'));
+  const rail = document.querySelector('.rail');
+  const ticks = Array.from(document.querySelectorAll('.rail__tick'));
+  const houseGlow = getComputedStyle(root).getPropertyValue('--glow').trim() || '#e3c68f';
+
+  const navLinks = Array.from(document.querySelectorAll('.site-nav__link'));
+  const navTargets = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  let activeWork = -2;
+  let activeSection = null;
+  let frameRequested = false;
+
+  function updateCards(viewport) {
+    const animate = !reduceMotion.matches;
+    for (let i = 0; i < panels.length - 1; i += 1) {
+      const card = cards[i];
+      if (!card) continue;
+      if (!animate) {
+        card.style.transform = '';
+        card.style.removeProperty('--dim');
+        continue;
+      }
+      // p: 0 — следующая работа ещё внизу, 1 — она закрыла экран целиком
+      const nextTop = panels[i + 1].getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, 1 - nextTop / viewport));
+      card.style.transform = p > 0
+        ? `translate3d(0, ${(-2.5 * p).toFixed(2)}vh, 0) scale(${(1 - 0.08 * p).toFixed(4)})`
+        : '';
+      card.style.setProperty('--dim', (p * 0.72).toFixed(3));
+      card.style.willChange = p > 0 && p < 1 ? 'transform' : '';
+    }
+  }
+
+  function updateActive(viewport) {
+    let index = -1;
+    if (stack) {
+      const box = stack.getBoundingClientRect();
+      if (box.top < viewport * 0.5 && box.bottom > viewport * 0.5) {
+        panels.forEach((panel, i) => {
+          if (panel.getBoundingClientRect().top <= viewport * 0.5) index = i;
+        });
+      }
+    }
+    if (index === activeWork) return;
+    activeWork = index;
+    ticks.forEach((tick, i) => {
+      if (i === index) tick.setAttribute('aria-current', 'true');
+      else tick.removeAttribute('aria-current');
+    });
+    if (rail) rail.classList.toggle('is-on', index >= 0);
+    const glow = index >= 0 ? panels[index].dataset.glow : houseGlow;
+    root.style.setProperty('--glow', glow || houseGlow);
+  }
+
+  function updateNav(viewport) {
+    let current = null;
+    navTargets.forEach((target) => {
+      if (target.getBoundingClientRect().top <= viewport * 0.4) current = target;
+    });
+    if (current === activeSection) return;
+    activeSection = current;
+    navLinks.forEach((link) => {
+      if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function onFrame() {
+    frameRequested = false;
+    const viewport = window.innerHeight || 1;
+    updateCards(viewport);
+    updateActive(viewport);
+    updateNav(viewport);
+  }
+
+  function requestFrame() {
+    if (frameRequested) return;
+    frameRequested = true;
+    window.requestAnimationFrame(onFrame);
+  }
+
+  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('resize', requestFrame);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', requestFrame);
+  requestFrame();
+
+  /* ---------- Форма заявки ---------- */
+  const form = document.querySelector('.lead-form');
+  if (!form) return;
+
+  const startedAt = Date.now();
+  const statusBox = form.querySelector('.lead-form__status');
+  const submitButton = form.querySelector('.lead-form__submit');
+  const nameInput = form.elements.namedItem('name');
+  const contactInput = form.elements.namedItem('contact');
+  const consentInput = form.elements.namedItem('consent');
+  const trapInput = form.elements.namedItem('website');
+
+  function setStatus(kind, text) {
+    statusBox.className = `lead-form__status${kind ? ` is-${kind}` : ''}`;
+    statusBox.textContent = text;
+  }
+
+  function markField(input, isBad) {
+    const error = document.getElementById(`${input.id}-err`);
+    input.setAttribute('aria-invalid', String(isBad));
+    if (!error) return;
+    error.hidden = !isBad;
+    const described = (input.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== error.id);
+    if (isBad) described.push(error.id);
+    if (described.length) input.setAttribute('aria-describedby', described.join(' '));
+    else input.removeAttribute('aria-describedby');
+  }
+
+  function validate() {
+    const checks = [
+      [nameInput, nameInput.value.trim().length >= 2],
+      [contactInput, contactInput.value.trim().length >= 5],
+      [consentInput, consentInput.checked],
+    ];
+    let firstBad = null;
+    checks.forEach(([input, ok]) => {
+      markField(input, !ok);
+      if (!ok && !firstBad) firstBad = input;
+    });
+    return firstBad;
+  }
+
+  let triedOnce = false;
+  form.addEventListener('input', () => { if (triedOnce) validate(); });
+  form.addEventListener('change', () => { if (triedOnce) validate(); });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    triedOnce = true;
+    const firstBad = validate();
+    if (firstBad) {
+      firstBad.focus();
+      setStatus('err', 'Проверьте отмеченные поля.');
+      return;
+    }
+    // боты заполняют скрытое поле — им молча «успех», заявка никуда не уходит
+    if (trapInput && trapInput.value) {
+      form.reset();
+      setStatus('ok', 'Спасибо! Заявка отправлена.');
+      return;
+    }
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      setStatus('warn', 'Форма пока не подключена. Напишите, пожалуйста, в Telegram: @ostanin_kirill — отвечу там.');
+      return;
+    }
+
+    submitButton.disabled = true;
+    setStatus('', 'Отправляю…');
+    // слишком быстрая отправка похожа на бота: человека просто подождём (сервер тоже смотрит elapsed)
+    const elapsed = Date.now() - startedAt;
+    if (elapsed < 2500) await new Promise((resolve) => { setTimeout(resolve, 2500 - elapsed); });
+    try {
+      const body = new FormData(form);
+      body.append('elapsed', String(Date.now() - startedAt));
+      const response = await fetch(endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
+      if (response.status === 429) {
+        setStatus('err', 'Слишком много заявок подряд. Попробуйте через 10 минут или напишите в Telegram: @ostanin_kirill.');
+        return;
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      form.reset();
+      triedOnce = false;
+      setStatus('ok', 'Спасибо! Заявка у меня — отвечу по контакту, который вы оставили.');
+    } catch (error) {
+      setStatus('err', 'Не получилось отправить. Напишите, пожалуйста, в Telegram: @ostanin_kirill.');
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+})();
