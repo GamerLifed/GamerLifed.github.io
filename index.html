@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Сайты и Telegram-боты для бизнеса — Кирилл Останин, Москва</title>
-  <meta name="description" content="Лендинги от 5 000 ₽, сайты компаний от 30 000 ₽, боты записи от 4 000 ₽. Договор и чек, две недели правок после сдачи. Москва и онлайн.">
+  <meta name="description" content="Лендинги от 10 000 ₽, сайты компаний от 30 000 ₽, боты записи от 4 000 ₽. Договор и чек, две недели правок после сдачи. Москва и онлайн.">
   <meta name="theme-color" content="#0d0d0e">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Кирилл Останин — сайты, которые приносят заявки">
-  <meta property="og:description" content="Лендинги, сайты компаний и Telegram-боты для малого бизнеса. Цены от 5 000 ₽.">
+  <meta property="og:description" content="Лендинги, сайты компаний и Telegram-боты для малого бизнеса. Договор, чек, две недели правок.">
   <link rel="canonical" href="https://gamerlifed.github.io/">
   <meta property="og:url" content="https://gamerlifed.github.io/">
   <meta property="og:image" content="https://gamerlifed.github.io/assets/img/og.jpg">
@@ -19,10 +19,10 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/work-01-karkas.webp" as="image" media="(min-width: 56.25em)">
-  <link rel="preload" href="assets/img/work-01-karkas-m.webp" as="image" media="(max-width: 56.24em)">
+  <link rel="preload" href="assets/img/work-01-karkas.webp" as="image" media="(min-width: 56.25em), (min-aspect-ratio: 4/5)">
+  <link rel="preload" href="assets/img/work-01-karkas-m.webp" as="image" media="(max-width: 56.24em) and (max-aspect-ratio: 4/5)">
   <link rel="stylesheet" href="assets/css/tokens.css?v=1">
-  <link rel="stylesheet" href="assets/css/main.css?v=5">
+  <link rel="stylesheet" href="assets/css/main.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +35,7 @@
     "sameAs": ["https://t.me/ostanin_kirill"]
   }
   </script>
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#works">Перейти к&nbsp;работам</a>
@@ -74,120 +74,85 @@
               <a class="btn btn--ghost" href="#prices">Цены и&nbsp;сроки</a>
             </div>
           </div>
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-01-karkas-m.webp" width="648" height="864">
-            <img src="assets/img/work-01-karkas.webp" width="1536" height="864" alt="Сайт «Северный каркас» открыт на ноутбуке, рядом сосновые бруски и плотницкий карандаш">
-          </picture>
+          <div class="work__media" data-live="assets/video/work-01-karkas">
+            <picture>
+              <source media="(max-width: 56.24em) and (max-aspect-ratio: 4/5)" srcset="assets/img/work-01-karkas-m.webp" width="648" height="864">
+              <img src="assets/img/work-01-karkas.webp" width="1536" height="864" alt="Сайт «Северный каркас» на ноутбуке: деревянный дом у леса и заголовок «Каркасный дом за 4 месяца с оплатой по этапам»; рядом сосновые бруски">
+            </picture>
+          </div>
           <div class="work__caption">
-            <p class="work__meta"><span class="work__num">01</span> Сайт компании · 19&nbsp;страниц&nbsp;·&nbsp;демо</p>
+            <p class="work__meta"><span class="work__num">01</span> Сайт компании · 19&nbsp;страниц · демо</p>
             <h2 class="work__title">Северный каркас</h2>
-            <p class="work__desc">Каркасные дома в&nbsp;Новой Москве: каталог с&nbsp;фильтром, калькулятор с&nbsp;оплатой по&nbsp;этапам, страницы объектов и&nbsp;цен.</p>
+            <p class="work__desc">Каталог с&nbsp;фильтром, калькулятор с&nbsp;оплатой по&nbsp;этапам и&nbsp;дом, который строится, пока вы&nbsp;листаете страницу.</p>
             <a class="work__link" href="https://gamerlifed.github.io/severny-karkas-demo/" target="_blank" rel="noopener">Открыть демо<span class="visually-hidden"> «Северный каркас» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
 
-      <article class="panel work work--box" id="work-2" aria-labelledby="work-2-title" data-glow="#ff4a3d">
+      <article class="panel work work--nails" id="work-2" aria-labelledby="work-2-title" data-glow="#e0577a">
         <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-02-box-m.webp" width="648" height="864">
-            <img src="assets/img/work-02-box.webp" width="1536" height="864" alt="Лендинг автосервиса «Бокс 7» на ноутбуке на верстаке, рядом гаечный ключ и свеча зажигания" loading="lazy" decoding="async">
-          </picture>
-          <div class="work__caption">
-            <p class="work__meta"><span class="work__num">02</span> Лендинг автосервиса&nbsp;·&nbsp;демо</p>
-            <h2 class="work__title" id="work-2-title">Бокс 7</h2>
-            <p class="work__desc">Табло свободных постов на&nbsp;первом экране, цены в&nbsp;виде заказ-наряда и&nbsp;запись на&nbsp;сервис.</p>
-            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/04_auto/" target="_blank" rel="noopener">Открыть демо<span class="visually-hidden"> «Бокс 7» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+          <div class="work__media" data-live="assets/video/work-02-nails">
+            <picture>
+              <source media="(max-width: 56.24em) and (max-aspect-ratio: 4/5)" srcset="assets/img/work-02-nails-m.webp" width="648" height="864">
+              <img src="assets/img/work-02-nails.webp" width="1536" height="864" alt="Два смартфона рядом: на одном сайт мастера маникюра «Лак и точка», на другом его бот записи; слева флаконы лака" loading="lazy" decoding="async">
+            </picture>
           </div>
-        </div>
-      </article>
-
-      <article class="panel work work--nails" id="work-3" aria-labelledby="work-3-title" data-glow="#e0577a">
-        <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-03-nails-m.webp" width="648" height="864">
-            <img src="assets/img/work-03-nails.webp" width="1536" height="864" alt="Сайт мастера маникюра «Лак и точка» на смартфоне среди флаконов лака" loading="lazy" decoding="async">
-          </picture>
           <div class="work__caption">
-            <p class="work__meta"><span class="work__num">03</span> Лендинг мастера маникюра&nbsp;·&nbsp;демо</p>
-            <h2 class="work__title" id="work-3-title">Лак и&nbsp;точка</h2>
-            <p class="work__desc">Примерка оттенка прямо на&nbsp;сайте и&nbsp;запись в&nbsp;три шага: услуга, день, время.</p>
+            <p class="work__meta"><span class="work__num">02</span> Лендинг и&nbsp;бот записи · демо</p>
+            <h2 class="work__title" id="work-2-title">Лак и&nbsp;точка</h2>
+            <p class="work__desc">Выберите лак, и&nbsp;страница перекрасится в&nbsp;его цвет. Бот рядом уже знает выбор, называет цену и&nbsp;свободные дни.</p>
             <a class="work__link" href="https://gamerlifed.github.io/demo-sites/02_nails/" target="_blank" rel="noopener">Открыть демо<span class="visually-hidden"> «Лак и&nbsp;точка» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
-      <article class="panel work work--remont" id="work-4" aria-labelledby="work-4-title" data-glow="#5b8cff">
+      <article class="panel work work--remont" id="work-3" aria-labelledby="work-3-title" data-glow="#5b8cff">
         <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-04-remont-m.webp" width="648" height="864">
-            <img src="assets/img/work-04-remont.webp" width="1536" height="864" alt="Лендинг ремонта квартир «Ровный угол» на ноутбуке, рядом синяя малярная лента и кельма" loading="lazy" decoding="async">
-          </picture>
+          <div class="work__media" data-live="assets/video/work-03-remont">
+            <picture>
+              <source media="(max-width: 56.24em) and (max-aspect-ratio: 4/5)" srcset="assets/img/work-03-remont-m.webp" width="648" height="864">
+              <img src="assets/img/work-03-remont.webp" width="1536" height="864" alt="Лендинг ремонта квартир «Ровный угол» на ноутбуке, рядом синяя малярная лента и кельма" loading="lazy" decoding="async">
+            </picture>
+          </div>
           <div class="work__caption">
-            <p class="work__meta"><span class="work__num">04</span> Лендинг ремонта квартир&nbsp;·&nbsp;демо</p>
-            <h2 class="work__title" id="work-4-title">Ровный угол</h2>
+            <p class="work__meta"><span class="work__num">03</span> Лендинг ремонта квартир · демо</p>
+            <h2 class="work__title" id="work-3-title">Ровный угол</h2>
             <p class="work__desc">План квартиры с&nbsp;размерами, калькулятор «площадь&nbsp;— цена» и&nbsp;слайдер «до&nbsp;и&nbsp;после».</p>
             <a class="work__link" href="https://gamerlifed.github.io/demo-sites/03_remont/" target="_blank" rel="noopener">Открыть демо<span class="visually-hidden"> «Ровный угол» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
-      <article class="panel work work--gruz" id="work-5" aria-labelledby="work-5-title" data-glow="#2fbf7e">
+      <article class="panel work work--slides" id="work-4" aria-labelledby="work-4-title" data-glow="#c8f53c">
         <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-05-gruz-m.webp" width="648" height="864">
-            <img src="assets/img/work-05-gruz.webp" width="1536" height="864" alt="Лендинг грузоперевозок «Трасса 21» на ноутбуке, стоящем на картонной коробке" loading="lazy" decoding="async">
-          </picture>
+          <div class="work__media" data-live="assets/video/work-04-slides">
+            <picture>
+              <source media="(max-width: 56.24em) and (max-aspect-ratio: 4/5)" srcset="assets/img/work-04-slides-m.webp" width="648" height="864">
+              <img src="assets/img/work-04-slides.webp" width="1536" height="864" alt="Слайд «Ферма в 20 минутах от кухни» на стене тёмной переговорной" loading="lazy" decoding="async">
+            </picture>
+          </div>
           <div class="work__caption">
-            <p class="work__meta"><span class="work__num">05</span> Лендинг грузоперевозок&nbsp;·&nbsp;демо</p>
-            <h2 class="work__title" id="work-5-title">Трасса 21</h2>
-            <p class="work__desc">Дорожный указатель с&nbsp;расстояниями и&nbsp;выбор кузова с&nbsp;ценой&nbsp;— прямо на&nbsp;первом экране.</p>
-            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/01_gruz/" target="_blank" rel="noopener">Открыть демо<span class="visually-hidden"> «Трасса 21» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+            <p class="work__meta"><span class="work__num">04</span> Презентации · пять демо</p>
+            <h2 class="work__title" id="work-4-title">Вертикаль</h2>
+            <p class="work__desc">Презентация для инвесторов: всё понятно по&nbsp;одним заголовкам. Рядом коммерческое предложение, рассказ о&nbsp;компании, защита курсовой и&nbsp;доклад.</p>
+            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/presentations/" target="_blank" rel="noopener">Листать слайды<span class="visually-hidden"> «Вертикаль» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
-      <article class="panel work work--math" id="work-6" aria-labelledby="work-6-title" data-glow="#7d95ff">
+      <article class="panel work work--video" id="work-5" aria-labelledby="work-5-title" data-glow="#ff8a5c">
         <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-06-math-m.webp" width="648" height="864">
-            <img src="assets/img/work-06-math.webp" width="1536" height="864" alt="Лендинг репетитора по математике «Квадрат» на ноутбуке, рядом тетрадь в клетку и синяя ручка" loading="lazy" decoding="async">
-          </picture>
-          <div class="work__caption">
-            <p class="work__meta"><span class="work__num">06</span> Лендинг репетитора&nbsp;·&nbsp;демо</p>
-            <h2 class="work__title" id="work-6-title">Квадрат</h2>
-            <p class="work__desc">Тетрадный лист с&nbsp;решением уравнения и&nbsp;график роста баллов вместо обещаний.</p>
-            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/05_math/" target="_blank" rel="noopener">Открыть демо<span class="visually-hidden"> «Квадрат» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+          <div class="work__media" data-live="assets/video/work-05-video">
+            <picture>
+              <source media="(max-width: 56.24em) and (max-aspect-ratio: 4/5)" srcset="assets/img/work-05-video-m.webp" width="648" height="864">
+              <img src="assets/img/work-05-video.webp" width="1536" height="864" alt="Термокружка «Тёпло» с паром на столе, рядом смартфон на штативе с роликом о ней" loading="lazy" decoding="async">
+            </picture>
           </div>
-        </div>
-      </article>
-
-      <article class="panel work work--video" id="work-7" aria-labelledby="work-7-title" data-glow="#ff8a5c">
-        <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-07-video-m.webp" width="648" height="864">
-            <img src="assets/img/work-07-video.webp" width="1536" height="864" alt="Вертикальный ролик о термокружке «Тёпло» на смартфоне на штативе, рядом такая же кружка" loading="lazy" decoding="async">
-          </picture>
           <div class="work__caption">
-            <p class="work__meta"><span class="work__num">07</span> Видео для товара&nbsp;·&nbsp;демо</p>
-            <h2 class="work__title" id="work-7-title">Тёпло</h2>
-            <p class="work__desc">Один товар&nbsp;— четыре ролика: анимация логотипа, видеообложка для маркетплейса, Reels с&nbsp;субтитрами, моушн-графика.</p>
-            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/video/" target="_blank" rel="noopener">Смотреть видео<span class="visually-hidden"> (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="panel work work--slides" id="work-8" aria-labelledby="work-8-title" data-glow="#ff6a3d">
-        <div class="work__card">
-          <picture class="work__media">
-            <source media="(max-width: 56.24em)" srcset="assets/img/work-08-slides-m.webp" width="648" height="864">
-            <img src="assets/img/work-08-slides.webp" width="1536" height="864" alt="Слайд коммерческого предложения «Полдень» на стене тёмной переговорной" loading="lazy" decoding="async">
-          </picture>
-          <div class="work__caption">
-            <p class="work__meta"><span class="work__num">08</span> Презентации&nbsp;· пять&nbsp;демо</p>
-            <h2 class="work__title" id="work-8-title">Полдень</h2>
-            <p class="work__desc">Коммерческое предложение кухни для офисов&nbsp;— и&nbsp;ещё четыре: для инвестора, защита курсовой, доклад, о&nbsp;компании.</p>
-            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/presentations/" target="_blank" rel="noopener">Листать слайды<span class="visually-hidden"> (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
+            <p class="work__meta"><span class="work__num">05</span> Видео · ролик о&nbsp;товаре и&nbsp;Reels · демо</p>
+            <h2 class="work__title" id="work-5-title">Тёпло</h2>
+            <p class="work__desc">Ролик о&nbsp;термокружке: 14&nbsp;секунд одним кадром, кружка нарисована в&nbsp;3D. И&nbsp;монтаж: из&nbsp;подкаста вышли три Reels.</p>
+            <a class="work__link" href="https://gamerlifed.github.io/demo-sites/video/" target="_blank" rel="noopener">Смотреть видео<span class="visually-hidden"> «Тёпло» (откроется в&nbsp;новой вкладке)</span><span class="work__arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -197,20 +162,17 @@
     <nav class="rail" aria-label="Работы по порядку">
       <ol class="rail__list">
         <li><a class="rail__tick" href="#top"><span class="visually-hidden">01&nbsp;Северный каркас</span></a></li>
-        <li><a class="rail__tick" href="#work-2"><span class="visually-hidden">02&nbsp;Бокс 7</span></a></li>
-        <li><a class="rail__tick" href="#work-3"><span class="visually-hidden">03&nbsp;Лак и&nbsp;точка</span></a></li>
-        <li><a class="rail__tick" href="#work-4"><span class="visually-hidden">04&nbsp;Ровный угол</span></a></li>
-        <li><a class="rail__tick" href="#work-5"><span class="visually-hidden">05&nbsp;Трасса 21</span></a></li>
-        <li><a class="rail__tick" href="#work-6"><span class="visually-hidden">06&nbsp;Квадрат</span></a></li>
-        <li><a class="rail__tick" href="#work-7"><span class="visually-hidden">07&nbsp;Тёпло</span></a></li>
-        <li><a class="rail__tick" href="#work-8"><span class="visually-hidden">08&nbsp;Полдень</span></a></li>
+        <li><a class="rail__tick" href="#work-2"><span class="visually-hidden">02&nbsp;Лак и&nbsp;точка</span></a></li>
+        <li><a class="rail__tick" href="#work-3"><span class="visually-hidden">03&nbsp;Ровный угол</span></a></li>
+        <li><a class="rail__tick" href="#work-4"><span class="visually-hidden">04&nbsp;Вертикаль</span></a></li>
+        <li><a class="rail__tick" href="#work-5"><span class="visually-hidden">05&nbsp;Тёпло</span></a></li>
       </ol>
     </nav>
 
     <section class="section prices" id="prices" aria-labelledby="prices-title">
       <div class="section__head">
         <h2 class="section__title" id="prices-title">Цены</h2>
-        <p class="section__lead">Цены «от»: точную назову, когда узнаю задачу. Новое сверх договорённого&nbsp;— отдельной строкой с&nbsp;ценой и&nbsp;сроком, без сюрпризов в&nbsp;конце.</p>
+        <p class="section__lead">Цены «от»: точную назову, когда узнаю задачу. Бюджет меньше&nbsp;— сократим объём. Новое сверх договорённого&nbsp;— отдельной строкой с&nbsp;ценой и&nbsp;сроком, без сюрпризов в&nbsp;конце.</p>
       </div>
 
       <div class="section__body">
@@ -219,27 +181,33 @@
           <ul class="price-list">
             <li class="price">
               <h4 class="price__name">Лендинг</h4>
-              <p class="price__text">Одна страница под заявки: от&nbsp;одного экрана с&nbsp;формой до&nbsp;десяти блоков с&nbsp;текстами.</p>
-              <p class="price__time">3–5&nbsp;дней</p>
-              <p class="price__sum">от&nbsp;5&nbsp;000&nbsp;₽</p>
+              <p class="price__text">До&nbsp;шести блоков: услуги, цены, работы, отзывы, контакты, форма. До&nbsp;десяти блоков с&nbsp;текстами&nbsp;—&nbsp;20&nbsp;000&nbsp;₽.</p>
+              <p class="price__time">3&#8288;–&#8288;5&nbsp;дней</p>
+              <p class="price__sum">от&nbsp;10&nbsp;000&nbsp;₽</p>
+            </li>
+            <li class="price">
+              <h4 class="price__name">Лендинг + бот записи</h4>
+              <p class="price__text">Как «Лак и&nbsp;точка»: страница до&nbsp;десяти блоков с&nbsp;текстами и&nbsp;бот с&nbsp;расписанием и&nbsp;напоминаниями.</p>
+              <p class="price__time">7&#8288;–&#8288;10&nbsp;дней</p>
+              <p class="price__sum">28&nbsp;000&nbsp;₽</p>
             </li>
             <li class="price">
               <h4 class="price__name">Сайт компании</h4>
               <p class="price__text">Пять и&nbsp;больше разделов: услуги, работы, цены, контакты с&nbsp;картой, формы.</p>
-              <p class="price__time">1–2&nbsp;недели</p>
+              <p class="price__time">1&#8288;–&#8288;2&nbsp;недели</p>
               <p class="price__sum">от&nbsp;30&nbsp;000&nbsp;₽</p>
+            </li>
+            <li class="price">
+              <h4 class="price__name">Сайт с&nbsp;каталогом</h4>
+              <p class="price__text">Как «Северный каркас», только меньше: до&nbsp;двенадцати страниц, фильтр, калькулятор, тексты. Фото ваши.</p>
+              <p class="price__time">18&nbsp;дней</p>
+              <p class="price__sum">от&nbsp;55&nbsp;000&nbsp;₽</p>
             </li>
             <li class="price">
               <h4 class="price__name">Обновление сайта</h4>
               <p class="price__text">Новый дизайн страницы и&nbsp;удобная версия для телефона.</p>
               <p class="price__time">3&nbsp;дня</p>
               <p class="price__sum">от&nbsp;5&nbsp;000&nbsp;₽</p>
-            </li>
-            <li class="price">
-              <h4 class="price__name">Лендинг + бот записи</h4>
-              <p class="price__text">Сайт и&nbsp;бот, который принимает записи и&nbsp;отвечает на&nbsp;частые вопросы.</p>
-              <p class="price__time">5–7&nbsp;дней</p>
-              <p class="price__sum">от&nbsp;15&nbsp;000&nbsp;₽</p>
             </li>
           </ul>
         </div>
@@ -249,8 +217,8 @@
           <ul class="price-list">
             <li class="price">
               <h4 class="price__name">Бот записи</h4>
-              <p class="price__text">Telegram, ВКонтакте или MAX: ответы на&nbsp;вопросы и&nbsp;заявки на&nbsp;запись. По&nbsp;желанию&nbsp;— свободные окна и&nbsp;напоминания.</p>
-              <p class="price__time">3–6&nbsp;дней</p>
+              <p class="price__text">Telegram, ВКонтакте или MAX: ответы на&nbsp;вопросы и&nbsp;заявки на&nbsp;запись. С&nbsp;расписанием и&nbsp;напоминаниями&nbsp;—&nbsp;11&nbsp;500&nbsp;₽.</p>
+              <p class="price__time">3&#8288;–&#8288;6&nbsp;дней</p>
               <p class="price__sum">от&nbsp;4&nbsp;000&nbsp;₽</p>
             </li>
           </ul>
@@ -260,22 +228,34 @@
           <h3 class="price-group__title">Презентации и&nbsp;видео</h3>
           <ul class="price-list">
             <li class="price">
-              <h4 class="price__name">Презентация</h4>
-              <p class="price__text">До&nbsp;десяти слайдов: структура, дизайн, графики.</p>
+              <h4 class="price__name">Презентация для бизнеса</h4>
+              <p class="price__text">Как «Вертикаль»: до&nbsp;десяти слайдов, структура, дизайн, графики.</p>
+              <p class="price__time">3&nbsp;дня</p>
+              <p class="price__sum">от&nbsp;5&nbsp;000&nbsp;₽</p>
+            </li>
+            <li class="price">
+              <h4 class="price__name">Учебная презентация</h4>
+              <p class="price__text">Доклад или защита по&nbsp;готовой работе, до&nbsp;десяти слайдов.</p>
               <p class="price__time">2&nbsp;дня</p>
               <p class="price__sum">от&nbsp;1&nbsp;000&nbsp;₽</p>
             </li>
             <li class="price">
               <h4 class="price__name">Монтаж Reels</h4>
-              <p class="price__text">Ролик до&nbsp;60&nbsp;секунд из&nbsp;ваших исходников: нарезка, субтитры, музыка.</p>
-              <p class="price__time">1–2&nbsp;дня</p>
-              <p class="price__sum">от&nbsp;1&nbsp;000&nbsp;₽</p>
+              <p class="price__text">Ролик до&nbsp;60&nbsp;секунд из&nbsp;ваших исходников: нарезка, субтитры, музыка. Пять роликов&nbsp;—&nbsp;5&nbsp;000&nbsp;₽.</p>
+              <p class="price__time">1&#8288;–&#8288;2&nbsp;дня</p>
+              <p class="price__sum">от&nbsp;1&nbsp;500&nbsp;₽</p>
             </li>
             <li class="price">
               <h4 class="price__name">Моушн-ролик</h4>
-              <p class="price__text">Промо из&nbsp;текста и&nbsp;фото, 15–30&nbsp;секунд, с&nbsp;музыкой и&nbsp;звуками.</p>
-              <p class="price__time">2–3&nbsp;дня</p>
+              <p class="price__text">Промо из&nbsp;текста и&nbsp;фото, 15&#8288;–&#8288;30&nbsp;секунд, с&nbsp;музыкой и&nbsp;звуками. Без 3D.</p>
+              <p class="price__time">2&#8288;–&#8288;3&nbsp;дня</p>
               <p class="price__sum">от&nbsp;3&nbsp;000&nbsp;₽</p>
+            </li>
+            <li class="price">
+              <h4 class="price__name">3D-ролик о&nbsp;товаре</h4>
+              <p class="price__text">Как «Тёпло»: до&nbsp;15&nbsp;секунд, товар нарисован в&nbsp;3D по&nbsp;фото и&nbsp;размерам.</p>
+              <p class="price__time">7&#8288;–&#8288;10&nbsp;дней</p>
+              <p class="price__sum">от&nbsp;15&nbsp;000&nbsp;₽</p>
             </li>
           </ul>
         </div>

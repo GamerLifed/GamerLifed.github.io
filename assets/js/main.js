@@ -1,5 +1,5 @@
 /* Портфолио: меню на телефоне, смена работ при прокрутке (следующая наезжает, прошлая гаснет),
-   цвет текущей работы для «лампы» и меток, подсветка раздела в меню, форма заявки.
+   цвет текущей работы для «лампы» и меток, живые картинки, подсветка раздела в меню, форма заявки.
    Без JS сайт работает: работы идут стопкой экранов, форма — обычная. */
 (() => {
   'use strict';
@@ -90,6 +90,7 @@
     if (rail) rail.classList.toggle('is-on', index >= 0);
     const glow = index >= 0 ? panels[index].dataset.glow : houseGlow;
     root.style.setProperty('--glow', glow || houseGlow);
+    updateLive();
   }
 
   function updateNav(viewport) {
@@ -104,6 +105,89 @@
       else link.removeAttribute('aria-current');
     });
   }
+
+  /* ---------- Живые картинки ----------
+     Ролик-петля лежит ровно поверх картинки. Движется только та работа, что сейчас на экране: остальные стоят.
+     Не включаем, если человек просит меньше движения или экономит трафик; телефон не дал включить — остаётся картинка. */
+  const phoneView = window.matchMedia('(max-width: 56.24em) and (max-aspect-ratio: 4/5)');   // то же условие, что у <source> в разметке
+  const saveTraffic = Boolean(navigator.connection && navigator.connection.saveData);
+  const liveBoxes = panels.map((panel) => panel.querySelector('.work__media[data-live]'));
+  let liveReady = false;      // первый экран: сначала картинка и «свет», движение — после загрузки
+  let liveStopped = false;    // остановил посетитель
+
+  const pauseLabel = () => (liveStopped ? 'Включить движение на картинках' : 'Остановить движение на картинках');
+
+  function setStopped(stop) {
+    liveStopped = stop;
+    root.classList.toggle('is-still', stop);
+    document.querySelectorAll('.work__pause .visually-hidden').forEach((text) => { text.textContent = pauseLabel(); });
+    updateLive();
+  }
+
+  function addPause(box) {
+    if (!box || !box.dataset.live || box.querySelector('.work__pause')) return;
+    const button = document.createElement('button');
+    const label = document.createElement('span');
+    button.type = 'button';
+    button.className = 'work__pause';
+    label.className = 'visually-hidden';
+    label.textContent = pauseLabel();
+    button.append(label);
+    button.addEventListener('click', () => setStopped(!liveStopped));
+    box.append(button);
+  }
+
+  function liveVideo(index) {
+    const box = liveBoxes[index];
+    if (!box || !box.dataset.live) return null;
+    const src = `${box.dataset.live}${phoneView.matches ? '-m' : ''}.mp4`;
+    const old = box.querySelector('video');
+    if (old && old.getAttribute('src') === src) return old;
+    if (old) old.remove();
+    const video = document.createElement('video');
+    video.muted = true;
+    video.defaultMuted = true;   // атрибут muted в разметке: без него Safari может не дать автозапуск
+    video.loop = true;
+    video.playsInline = true;
+    video.disablePictureInPicture = true;
+    video.preload = 'auto';
+    video.tabIndex = -1;
+    video.setAttribute('aria-hidden', 'true');
+    video.setAttribute('src', src);
+    const show = () => {
+      video.classList.add('is-on');
+      addPause(box);
+    };
+    // показываем, только когда браузер нарисовал кадр: до этого на экране картинка, чёрного прямоугольника нет
+    video.addEventListener('playing', () => {
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(show);
+      else show();
+    });
+    video.addEventListener('error', () => { video.remove(); delete box.dataset.live; });
+    box.append(video);
+    return video;
+  }
+
+  function updateLive() {
+    const run = liveReady && !liveStopped && !saveTraffic && !reduceMotion.matches && !document.hidden;
+    liveBoxes.forEach((box, i) => {
+      const video = box && box.querySelector('video');
+      if (video && !(run && i === activeWork)) video.pause();
+      if (video && document.hidden) video.classList.remove('is-on');
+    });
+    // остановили на одной работе — кнопка «включить» есть и на следующих
+    if (liveStopped && activeWork >= 0) addPause(liveBoxes[activeWork]);
+    if (!run || activeWork < 0) return;
+    const current = activeWork;
+    const started = liveVideo(current)?.play();
+    // следующая работа подгружается заранее — к её приходу ролик уже готов
+    if (started) started.then(() => { if (current === activeWork) liveVideo(current + 1); }, () => {});
+  }
+
+  window.addEventListener('load', () => { window.setTimeout(() => { liveReady = true; updateLive(); }, 1200); });
+  document.addEventListener('visibilitychange', updateLive);
+  phoneView.addEventListener?.('change', updateLive);
+  reduceMotion.addEventListener?.('change', updateLive);
 
   function onFrame() {
     frameRequested = false;
