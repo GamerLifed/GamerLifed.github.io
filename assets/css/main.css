@@ -538,30 +538,69 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 
 .faq__a { max-width: 62ch; padding: 0 52px 26px 0; color: var(--color-muted); }
 
-/* Контакты */
-.contact__links { display: grid; gap: 22px; margin-top: 44px; }
-.contact__link {
-  display: inline-flex;
-  flex-direction: column;
+/* Контакты: способы связи строками, как цены. Нажимается вся строка, «Скопировать» — отдельно */
+/* вместе с подвалом — не меньше экрана: кнопка «Написать» приводит точно сюда */
+.contact { align-content: start; min-height: calc(100svh - var(--header-h) - 9.5rem); }
+.ways { border-top: 1px solid var(--color-line); }
+.way {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: baseline;
+  padding: clamp(18px, 2.2vw, 30px) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+/* на телефоне ссылка занимает всю ширину, «Скопировать» лежит поверх её правого верхнего угла — длинный адрес не переносится */
+.way__link { display: grid; grid-area: 1 / 1 / 2 / -1; row-gap: 8px; text-decoration: none; }
+.way__link::after { content: ""; position: absolute; inset: 0 -12px; border-radius: 10px; }
+.way__link:focus-visible { outline: none; }
+.way__link:focus-visible::after { outline: 2px solid var(--color-text); outline-offset: -2px; }
+.way__name {
   font-weight: 300;
-  font-size: clamp(22px, 2.1vw, 30px);
-  letter-spacing: -.02em;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
   transition: color var(--t-fast);
 }
-.contact__link--main { font-size: clamp(28px, 3vw, 46px); }
-.contact__link:hover { color: var(--glow); }
-.contact__hint {
-  order: -1;
-  margin-bottom: 4px;
+.way__arrow {
+  display: inline-block;
+  margin-left: .35em;
   color: var(--color-muted);
-  font-size: var(--text-small);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: .55em;
+  vertical-align: .35em;
+  transition: transform var(--t-fast) var(--ease), color var(--t-fast);
+}
+.way__id { color: var(--color-muted); overflow-wrap: anywhere; }
+.way__copy {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 2;
+  display: none;
+  min-width: 6.6em;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font: 400 .9375rem/1.2 var(--font);
+  text-align: right;
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+.js .way__copy { display: inline-block; }
+.way__copy.is-done { color: #a6e6bc; }
+@media (hover: hover) {
+  .way:hover .way__name { color: var(--glow); }
+  .way:hover .way__arrow { color: var(--glow); transform: translate(3px, -3px); }
+  .way__copy:hover { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 1px; }
+}
+@media (min-width: 72em) {
+  .way__link { grid-column-end: 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(16px, 2vw, 32px); align-items: baseline; }
 }
 
-/* ---------- Форма ---------- */
+/* ---------- Форма (на странице, только когда сайт собран с ключом --form) ---------- */
+.lead-form__title { margin: clamp(48px, 5vw, 72px) 0 28px; font-weight: 300; font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -.02em; }
 .lead-form {
   position: relative;
   display: grid;
@@ -797,6 +836,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
   .section { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .section__head { position: static; }
   .section__lead { max-width: 40ch; }
+  .contact { row-gap: 32px; padding-top: 56px; }   /* сюда ведёт кнопка «Написать»: способы связи видны сразу, без прокрутки */
 
   .site-footer { grid-template-columns: minmax(0, 1fr); }
   .site-footer__copy { text-align: left; }

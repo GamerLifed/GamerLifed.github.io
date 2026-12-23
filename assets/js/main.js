@@ -1,6 +1,6 @@
 /* Портфолио: меню на телефоне, смена работ при прокрутке (следующая наезжает, прошлая гаснет),
-   цвет текущей работы для «лампы» и меток, живые картинки, подсветка раздела в меню, форма заявки.
-   Без JS сайт работает: работы идут стопкой экранов, форма — обычная. */
+   цвет текущей работы для «лампы» и меток, живые картинки, подсветка раздела в меню, «Скопировать» у контактов, форма заявки (если сайт собран с ней).
+   Без JS сайт работает: работы идут стопкой экранов, контакты — обычные ссылки. */
 (() => {
   'use strict';
 
@@ -208,6 +208,33 @@
   if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', requestFrame);
   requestFrame();
 
+  /* ---------- Контакты: скопировать адрес ---------- */
+  const copyStatus = document.getElementById('copy-status');
+  document.querySelectorAll('.way__copy').forEach((button) => {
+    const address = button.parentElement.querySelector('.way__id');
+    const label = button.innerHTML;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      let done = true;
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+      } catch {
+        // браузер не дал доступ к буферу: выделяем адрес, чтобы его можно было скопировать самому
+        window.getSelection().selectAllChildren(address);
+        done = document.execCommand('copy');
+      }
+      button.classList.toggle('is-done', done);
+      button.textContent = done ? 'Скопировано' : 'Выделено';
+      if (copyStatus) copyStatus.textContent = `${button.textContent}: ${address.textContent.trim()}`;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.innerHTML = label;
+        button.classList.remove('is-done');
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2400);
+    });
+  });
+
   /* ---------- Форма заявки ---------- */
   const form = document.querySelector('.lead-form');
   if (!form) return;
@@ -272,7 +299,7 @@
 
     const endpoint = form.dataset.endpoint;
     if (!endpoint) {
-      setStatus('warn', 'Форма пока не подключена. Напишите, пожалуйста, в Telegram: @ostanin_kirill — отвечу там.');
+      setStatus('warn', 'Форма пока не подключена. Напишите, пожалуйста, на почту: kirill050220078@gmail.com.');
       return;
     }
 
@@ -286,7 +313,7 @@
       body.append('elapsed', String(Date.now() - startedAt));
       const response = await fetch(endpoint, { method: 'POST', body, headers: { Accept: 'application/json' } });
       if (response.status === 429) {
-        setStatus('err', 'Слишком много заявок подряд. Попробуйте через 10 минут или напишите в Telegram: @ostanin_kirill.');
+        setStatus('err', 'Слишком много заявок подряд. Попробуйте через 10 минут или напишите на почту: kirill050220078@gmail.com.');
         return;
       }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -294,7 +321,7 @@
       triedOnce = false;
       setStatus('ok', 'Спасибо! Заявка у меня — отвечу по контакту, который вы оставили.');
     } catch (error) {
-      setStatus('err', 'Не получилось отправить. Напишите, пожалуйста, в Telegram: @ostanin_kirill.');
+      setStatus('err', 'Не получилось отправить. Напишите, пожалуйста, на почту: kirill050220078@gmail.com.');
     } finally {
       submitButton.disabled = false;
     }
